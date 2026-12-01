@@ -4,6 +4,7 @@ export const CONTACT = {
   instagramHandle: '@nebulyx_ai',
   founder: 'Sonu Kumar',
   founderAlias: 'SKROCK',
+  founderSite: 'https://skrock.tech/',
   coFounder: 'Hari Haran',
   location: 'Chandigarh, India',
 };

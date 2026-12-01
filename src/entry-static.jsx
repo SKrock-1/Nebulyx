@@ -120,7 +120,7 @@ const PERSON = {
   jobTitle: 'Founder',
   worksFor: { '@type': 'Organization', name: 'Nebulyx', url: `${SITE}/` },
   url: `${SITE}/about/`,
-  sameAs: [CONTACT.instagram],
+  sameAs: [CONTACT.founderSite, CONTACT.instagram],
 };
 
 const journalCrumbs = (extra) => ({
@@ -348,7 +348,7 @@ export const EXTRA_ROUTES = [
           address: { '@type': 'PostalAddress', addressLocality: 'Chandigarh', addressCountry: 'IN' },
           areaServed: 'Worldwide',
           founder: [
-            { '@type': 'Person', name: CONTACT.founder, alternateName: CONTACT.founderAlias, jobTitle: 'Founder', knowsAbout: ['Brand and website design', 'Web engineering', 'AI automation', 'AI search optimization'] },
+            { '@type': 'Person', '@id': 'https://skrock.tech/#sonu-kumar', name: CONTACT.founder, alternateName: CONTACT.founderAlias, url: CONTACT.founderSite, sameAs: [CONTACT.founderSite], jobTitle: 'Founder', knowsAbout: ['Brand and website design', 'Web engineering', 'AI automation', 'AI search optimization'] },
             { '@type': 'Person', name: CONTACT.coFounder, jobTitle: 'Co-founder', knowsAbout: ['Growth marketing', 'Social media', 'Client success', 'Project delivery'] },
           ],
           sameAs: [CONTACT.instagram],
