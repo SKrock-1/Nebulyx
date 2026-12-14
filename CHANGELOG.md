@@ -3,6 +3,17 @@
 
 
 
+
+## [1.10.0] — 2026-12-15
+
+### Added
+- WhatsApp chat button on every page and "WhatsApp us" links next to each email link
+- Required mobile number on the scoping call and free AI check forms
+- Lead emails with one-tap WhatsApp buttons: reply link for the team, chat link in the visitor's confirmation
+
+### Changed
+- Context-specific WhatsApp starter messages per page
+
 ## [1.9.0] — 2026-11-26
 
 ### Added
