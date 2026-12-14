@@ -32,6 +32,7 @@ const FOUNDERS = [
   {
     name: CONTACT.founder,
     alias: CONTACT.founderAlias,
+    aliasHref: CONTACT.founderSite,
     initials: 'SK',
     role: 'Founder',
     primary: true,
@@ -192,7 +193,7 @@ export default function AboutPage() {
                   </div>
                   <div className="px-7 sm:px-9 pt-14 pb-8 flex flex-col flex-1">
                     <p className={`font-display text-[26px] leading-tight ${ink}`}>{f.name}</p>
-                    {f.alias && <p className={`mt-1 font-mono text-[12px] tracking-[0.16em] uppercase ${muted}`}>aka {f.alias}</p>}
+                    {f.alias && <p className={`mt-1 font-mono text-[12px] tracking-[0.16em] uppercase ${muted}`}>aka {f.aliasHref ? <a href={f.aliasHref} target="_blank" rel="noopener" className={`${link}`}>{f.alias} · skrock.tech ↗</a> : f.alias}</p>}
                     <p className="mt-4 text-[15px] leading-relaxed">{f.bio}</p>
                     <p className={`mt-6 ${kicker}`}>Leads</p>
                     <ul className="mt-3 flex flex-wrap gap-2">

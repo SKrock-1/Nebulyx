@@ -6,6 +6,7 @@ export const CONTACT = {
   whatsappGreeting: "Hi Nebulyx! I found you on your website and I'd like to discuss a project for my business. When can we talk?",
   founder: 'Sonu Kumar',
   founderAlias: 'SKROCK',
+  founderSite: 'https://skrock.tech/',
   coFounder: 'Hari Haran',
   location: 'Chandigarh, India',
 };
