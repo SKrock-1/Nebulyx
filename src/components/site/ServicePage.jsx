@@ -3,6 +3,7 @@ import { NebulyxLogo } from './Brand';
 import { SERVICES_DATA } from '../../data/services';
 import { SERVICE_PAGES, PROCESS_STEPS } from '../../data/servicePages';
 import { CONTACT } from '../../data/contact';
+import { WhatsAppFab, WhatsAppLink } from './WhatsApp';
 import ServiceVisual from './ServiceVisual';
 import { IO_SCRIPT, delay, Drift, BgShape, Check, Statement, StepIcon } from './labs';
 
@@ -78,7 +79,7 @@ export default function ServicePage({ id, tone = 'warm' }) {
           <p className="relative mt-6 mx-auto max-w-xl text-[19px] leading-relaxed text-white/75">{service.tagline}.</p>
           <div className="relative mt-9 flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
             <a href={bookHref(service)} className="sp-btn sp-btn-light h-12 px-6 text-[15px]">Request a scoping call</a>
-            <a href={`mailto:${CONTACT.email}`} className="focus-ring text-[15px] text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white">{CONTACT.email}</a>
+            <WhatsAppLink text={`Hi Nebulyx, I'd like to talk about ${service.shortTitle}.`} className="text-[15px] text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white">WhatsApp us</WhatsAppLink>
           </div>
           <div className="sp-stage relative mt-16 sm:mt-20 mx-auto max-w-[560px]">
             <div className="sp-pop" style={{ '--d': '0.25s' }}>
@@ -238,11 +239,12 @@ export default function ServicePage({ id, tone = 'warm' }) {
             <p className="mt-5 mx-auto max-w-xl text-[17px] leading-relaxed">You get a written scope, timeline and price after a short call. No commitment until you approve them.</p>
             <div className="mt-9 flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
               <a href={bookHref(service)} className="sp-btn h-12 px-6 text-[15px]">Request a scoping call</a>
-              <span className={`text-[15px] ${muted}`}>or email <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a></span>
+              <span className={`text-[15px] ${muted}`}>or <WhatsAppLink text={`Hi Nebulyx, I'd like to talk about ${service.shortTitle}.`} className={link}>WhatsApp us</WhatsAppLink> or email <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a></span>
             </div>
           </div>
         </section>
       </main>
+      <WhatsAppFab text={`Hi Nebulyx, I'd like to talk about ${service.shortTitle}.`} />
 
       <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 border-t ${line} flex flex-wrap gap-x-8 gap-y-2 text-[13px] ${muted}`}>
         <span>© 2026 Nebulyx · {CONTACT.location}</span>

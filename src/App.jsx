@@ -14,6 +14,7 @@ import PhoneHome from './components/site/PhoneHome';
 import { useIoReveal } from './components/site/labs';
 import { Welcome, About, Services, Process, Work, Studio, Contact } from './components/site/Sections';
 import FaqSection from './components/FaqSection';
+import { WhatsAppFab } from './components/site/WhatsApp';
 const ConsultationDrawer = lazy(() => import('./components/ConsultationDrawer'));
 
 function useHeroReveal(ready) {
@@ -91,6 +92,7 @@ export default function App() {
         </main>
 
         {drawer}
+        {ready && consult === null && <WhatsAppFab />}
         <Intro onDone={onIntroDone} />
         <div aria-hidden="true" className="grain" />
       </div>

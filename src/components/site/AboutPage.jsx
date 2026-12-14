@@ -3,6 +3,7 @@ import { NebulyxLogo } from './Brand';
 import { SERVICES_DATA } from '../../data/services';
 import { SERVICE_PAGES, PROCESS_STEPS } from '../../data/servicePages';
 import { CONTACT } from '../../data/contact';
+import { WhatsAppLink } from './WhatsApp';
 import ServiceVisual from './ServiceVisual';
 import { servicePath } from './ServicePage';
 import { IO_SCRIPT, delay, BgShape, Check, Statement, StepIcon } from './labs';
@@ -232,7 +233,7 @@ export default function AboutPage() {
             <p className="mt-5 mx-auto max-w-xl text-[17px] leading-relaxed">You get a written scope, timeline and price after a short call. No commitment until you approve them.</p>
             <div className="mt-9 flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
               <a href="/?book=" className="sp-btn h-12 px-6 text-[15px]">Request a scoping call</a>
-              <span className={`text-[15px] ${muted}`}>or email <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a></span>
+              <span className={`text-[15px] ${muted}`}>or <WhatsAppLink className={link}>WhatsApp us</WhatsAppLink> or email <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a></span>
             </div>
           </div>
         </section>

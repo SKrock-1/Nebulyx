@@ -7,6 +7,7 @@ import { WEBSITES, AUTOMATIONS, WORK_PATH, workPath } from '../../data/work';
 import { SERVICES_DATA } from '../../data/services';
 import { SERVICE_PAGES } from '../../data/servicePages';
 import { CONTACT } from '../../data/contact';
+import { WhatsAppIcon, WhatsAppLink, whatsappHref } from './WhatsApp';
 import { FAQS } from '../../data/faqs';
 
 const ink = 'text-[color:var(--sp-ink)]';
@@ -306,7 +307,7 @@ export default function PhoneHome({ onBook }) {
             <p className="mt-5 text-[16px] leading-relaxed">Tell us what you want to build and when. We'll reply with a written scope, timeline and price. No commitment until you approve them.</p>
             <BookLink onBook={onBook} className="sp-btn mt-8 w-full justify-center h-12 text-[15px]">Request a scoping call</BookLink>
             <p className={`mt-5 text-center text-[15px] ${muted}`}>
-              or email <a href={`mailto:${CONTACT.email}`} className={`focus-ring inline-block py-3 ${link}`}>{CONTACT.email}</a>
+              or <WhatsAppLink className={`py-3 ${link}`}>WhatsApp us</WhatsAppLink> or email <a href={`mailto:${CONTACT.email}`} className={`focus-ring inline-block py-3 ${link}`}>{CONTACT.email}</a>
             </p>
           </div>
         </section>
@@ -327,7 +328,12 @@ export default function PhoneHome({ onBook }) {
       </footer>
 
       <div className="phone-cta" data-show={sticky ? 'true' : 'false'} inert={sticky ? undefined : ''}>
-        <BookLink onBook={onBook} className="sp-btn w-full justify-center h-12 text-[15px]">Request a scoping call</BookLink>
+        <div className="flex gap-2">
+          <BookLink onBook={onBook} className="sp-btn flex-1 justify-center h-12 text-[15px]">Request a scoping call</BookLink>
+          <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label="Chat with Nebulyx on WhatsApp" className="focus-ring shrink-0 grid place-items-center w-12 h-12 rounded-full bg-[#25d366] text-[#0b1f14]">
+            <WhatsAppIcon className="w-6 h-6" />
+          </a>
+        </div>
       </div>
     </div>
   );

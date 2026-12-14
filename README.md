@@ -108,6 +108,19 @@ Set these in Vercel (Project → Settings → Environment Variables). Never comm
 | `BREVO_API_KEY` | `api/lead.js`, `api/keepalive.js` | Brevo API key (starts `xkeysib-`, transactional email permission) |
 | `CRON_SECRET` | `api/keepalive.js` | Lets only Vercel's scheduler call the keep-alive endpoint |
 | `LEAD_TO`, `LEAD_FROM` | `api/lead.js` | Optional; both default to `hello@nebulyx.live` |
+| `LEAD_WHATSAPP` | `api/lead.js` | Optional; business WhatsApp number for the confirmation email, defaults to `CONTACT.whatsapp` in `src/data/contact.js` |
+| `WA_CLOUD_TOKEN`, `WA_PHONE_NUMBER_ID`, `WA_TEMPLATE_NAME` | `api/lead.js` | Optional; when all three are set, each new lead also gets an approved WhatsApp template message (Meta WhatsApp Cloud API). The template's body has one variable, `{{1}}`, filled with the lead's first name |
+| `WA_TEMPLATE_LANG` | `api/lead.js` | Optional; template language code, defaults to `en` |
+
+### Lead automation
+
+Every form submission (scoping call and free AI check) needs a valid mobile number, normalised to `+91…` when no country code is given. `api/lead.js` then:
+
+1. Emails the team with the details and a one-tap "Reply on WhatsApp" button to the lead's number.
+2. Sends the lead an instant confirmation email with a "Chat with us on WhatsApp" button.
+3. Sends the lead a WhatsApp template message, only when the `WA_*` variables are set.
+
+Steps 2 and 3 never block the request: if they fail, the error is logged and the visitor still sees success.
 
 ## Deployment
 

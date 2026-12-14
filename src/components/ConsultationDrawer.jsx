@@ -3,6 +3,8 @@ import { X, Check } from 'lucide-react';
 import { submitForm } from '../utils/submitForm';
 import { SERVICES_DATA } from '../data/services';
 import { CONTACT } from '../data/contact';
+import { normalizePhone } from '../utils/phone';
+import { WhatsAppIcon, WhatsAppLink, whatsappHref } from './site/WhatsApp';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -58,7 +60,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '', i
   const [service, setService] = useState(preselectedService || '');
   const [stage, setStage] = useState(initialStage || '');
   const [errors, setErrors] = useState({});
-  const [formData, setFormData] = useState({ name: '', email: '', message: initialMessage || '', website: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: initialMessage || '', website: '' });
   const [isSuccess, setIsSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -108,6 +110,8 @@ export default function ConsultationDrawer({ onClose, preselectedService = '', i
     if (!formData.name.trim()) next.name = 'Add your name so we know who to reply to.';
     if (!formData.email.trim()) next.email = 'Add your email so we can send you a time.';
     else if (!EMAIL.test(formData.email.trim())) next.email = 'Check your email address, it looks incomplete (for example you@company.com).';
+    if (!formData.phone.trim()) next.phone = 'Add your mobile number so we can confirm your call on WhatsApp.';
+    else if (!normalizePhone(formData.phone)) next.phone = 'Check your mobile number: 10 digits, or add your country code (for example +91 98765 43210).';
     if (!service) next.service = 'Choose what you need help with, or pick "Several of these".';
     return next;
   };
@@ -121,7 +125,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '', i
     if (isSubmitting) return;
     const found = validate();
     setErrors(found);
-    const firstBad = ['name', 'email', 'service'].find((k) => found[k]);
+    const firstBad = ['name', 'email', 'phone', 'service'].find((k) => found[k]);
     if (firstBad) {
       panelRef.current?.querySelector(`#consult-${firstBad}`)?.focus();
       return;
@@ -131,6 +135,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '', i
     try {
       await submitForm('Scoping call request', {
         ...formData,
+        phone: normalizePhone(formData.phone),
         service,
         stage: stage || 'Not given',
         preferredTime: selectedDate,
@@ -171,11 +176,23 @@ export default function ConsultationDrawer({ onClose, preselectedService = '', i
             </span>
             <h2 id="consult-title" className={`mt-6 font-display text-[30px] leading-tight tracking-[-0.03em] ${t.title}`}>Request sent</h2>
             <p className={`mt-3 text-[16px] leading-relaxed ${t.body}`}>
-              Thanks, {formData.name}. We'll email you at <span className={t.strong}>{formData.email}</span> within 24 hours to set up a time for your call.
+              Thanks, {formData.name}. A confirmation is on its way to <span className={t.strong}>{formData.email}</span>, and we'll reply within 24 hours to set up a time for your call.
             </p>
-            <button type="button" onClick={onClose} className={`${t.done} h-12 px-6 text-sm mt-8 ${tone === 'light' ? 'w-full justify-center' : ''}`}>
-              Done
-            </button>
+            <p className={`mt-3 text-[16px] leading-relaxed ${t.body}`}>In a hurry? Message us on WhatsApp and we'll pick it up straight away.</p>
+            <div className={`mt-8 flex gap-3 ${tone === 'light' ? 'flex-col' : 'flex-wrap'}`}>
+              <a
+                href={whatsappHref(`Hi Nebulyx, I'm ${formData.name}. I just requested a scoping call for ${service}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-ring inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#25d366] text-[#0b1f14] text-sm font-medium hover:bg-[#1fbe5b] transition-colors"
+              >
+                <WhatsAppIcon className="w-5 h-5" />
+                Chat on WhatsApp now
+              </a>
+              <button type="button" onClick={onClose} className={`${t.done} h-12 px-6 text-sm ${tone === 'light' ? 'w-full justify-center' : ''}`}>
+                Done
+              </button>
+            </div>
           </div>
         ) : (
           <>
@@ -220,6 +237,26 @@ export default function ConsultationDrawer({ onClose, preselectedService = '', i
                   />
                   {errors.email && <p id="consult-email-error" className={`mt-1.5 text-[13px] ${t.error}`}>{errors.email}</p>}
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="consult-phone" className={`block text-[13px] mb-1.5 ${t.label}`}>Mobile number (WhatsApp)</label>
+                <input
+                  id="consult-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  placeholder="+91 98765 43210"
+                  value={formData.phone}
+                  onChange={(e) => { setFormData({ ...formData, phone: e.target.value }); clearError('phone'); }}
+                  aria-invalid={errors.phone ? 'true' : undefined}
+                  aria-describedby={errors.phone ? 'consult-phone-error' : 'consult-phone-hint'}
+                  className={t.field}
+                />
+                {errors.phone
+                  ? <p id="consult-phone-error" className={`mt-1.5 text-[13px] ${t.error}`}>{errors.phone}</p>
+                  : <p id="consult-phone-hint" className={`mt-1.5 text-[13px] ${t.note}`}>Only used to confirm your call. No spam.</p>}
               </div>
 
               <div>
@@ -299,7 +336,8 @@ export default function ConsultationDrawer({ onClose, preselectedService = '', i
               </div>
 
               <p className={`text-[13px] ${t.note}`}>
-                No commitment. You'll get a written scope and price before anything starts. Prefer email? Write to{' '}
+                No commitment. You'll get a written scope and price before anything starts. Prefer to chat?{' '}
+                <WhatsAppLink className={`py-2 ${t.link}`}>WhatsApp us</WhatsAppLink> or write to{' '}
                 <a href={`mailto:${CONTACT.email}`} className={`focus-ring inline-block py-2 ${t.link}`}>{CONTACT.email}</a>.
               </p>
             </form>

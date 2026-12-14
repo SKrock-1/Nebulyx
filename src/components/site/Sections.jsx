@@ -4,6 +4,7 @@ import Split from './Split';
 import { ArrowRight, ArrowDown } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/services';
 import { CONTACT } from '../../data/contact';
+import { WhatsAppLink } from './WhatsApp';
 import { SERVICE_PAGES } from '../../data/servicePages';
 import { servicePath } from './ServicePage';
 import { scrollToId } from '../../world/useWorldScroll';
@@ -485,7 +486,7 @@ export function Contact({ onBook }) {
             Request a scoping call <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
           <span className="text-[15px] text-[#9aa1b2]">
-            or email <a href={`mailto:${CONTACT.email}`} className="focus-ring text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors">{CONTACT.email}</a>
+            or <WhatsAppLink className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors">WhatsApp us</WhatsAppLink> or email <a href={`mailto:${CONTACT.email}`} className="focus-ring text-white underline decoration-white/30 underline-offset-4 hover:decoration-white transition-colors">{CONTACT.email}</a>
           </span>
         </div>
         <footer className="mt-16 pt-6 max-w-[720px] border-t border-white/[0.12] flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#7f8799]">
