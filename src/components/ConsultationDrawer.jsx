@@ -181,7 +181,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '', i
             <p className={`mt-3 text-[16px] leading-relaxed ${t.body}`}>In a hurry? Message us on WhatsApp and we'll pick it up straight away.</p>
             <div className={`mt-8 flex gap-3 ${tone === 'light' ? 'flex-col' : 'flex-wrap'}`}>
               <a
-                href={whatsappHref(`Hi Nebulyx, I'm ${formData.name}. I just requested a scoping call for ${service}.`)}
+                href={whatsappHref(`Hi Nebulyx! I'm ${formData.name}. I just booked a scoping call for ${service} on your website. Happy to chat here too.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="focus-ring inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-[#25d366] text-[#0b1f14] text-sm font-medium hover:bg-[#1fbe5b] transition-colors"
@@ -240,7 +240,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '', i
               </div>
 
               <div>
-                <label htmlFor="consult-phone" className={`block text-[13px] mb-1.5 ${t.label}`}>Mobile number (WhatsApp)</label>
+                <label htmlFor="consult-phone" className={`block text-[13px] mb-1.5 ${t.label}`}>Mobile number</label>
                 <input
                   id="consult-phone"
                   type="tel"

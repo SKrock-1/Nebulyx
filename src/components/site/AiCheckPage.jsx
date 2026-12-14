@@ -95,7 +95,7 @@ export default function AiCheckPage() {
                 <label className={label}>Your name<input name="name" required autoComplete="name" className={field} /></label>
                 <label className={label}>Email<input name="email" type="email" required autoComplete="email" className={field} /></label>
               </div>
-              <label className={label}>Mobile number (WhatsApp)<input name="phone" type="tel" inputMode="tel" required autoComplete="tel" placeholder="+91 98765 43210" pattern="\+?[0-9 ()\-]{10,20}" title="10-digit mobile number, or include your country code" className={field} /></label>
+              <label className={label}>Mobile number<input name="phone" type="tel" inputMode="tel" required autoComplete="tel" placeholder="+91 98765 43210" pattern="\+?[0-9 ()\-]{10,20}" title="10-digit mobile number, or include your country code" className={field} /></label>
               <div className="grid sm:grid-cols-2 gap-5">
                 <label className={label}>Business name<input name="business" required className={field} /></label>
                 <label className={label}>Website<input name="site" type="url" placeholder="https://" className={field} /></label>
@@ -111,7 +111,7 @@ export default function AiCheckPage() {
             </form>
             <div id="aicheck-done" hidden className="mt-8">
               <p className={`flex gap-3 font-display text-[24px] ${ink}`}><Check />Request received</p>
-              <p className="mt-3 text-[16px] leading-relaxed">Your AI visibility report will reach your inbox within two working days. Questions in the meantime? <WhatsAppLink text="Hi Nebulyx, I just requested a free AI visibility check." className="underline underline-offset-4">WhatsApp us</WhatsAppLink> or email <a href={`mailto:${CONTACT.email}`} className="underline underline-offset-4">{CONTACT.email}</a>.</p>
+              <p className="mt-3 text-[16px] leading-relaxed">Your AI visibility report will reach your inbox within two working days. Questions in the meantime? <WhatsAppLink text="Hi Nebulyx! I just requested a free AI visibility check on your website. I have a quick question." className="underline underline-offset-4">WhatsApp us</WhatsAppLink> or email <a href={`mailto:${CONTACT.email}`} className="underline underline-offset-4">{CONTACT.email}</a>.</p>
             </div>
           </div>
           <div data-io style={delay(1, 0.12)}><ReportMock /></div>

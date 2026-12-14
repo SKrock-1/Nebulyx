@@ -117,7 +117,7 @@ export default function LocalPage() {
           </div>
           <div className="mt-12 text-center" data-io>
             <a href="/?book=" className="sp-btn h-12 px-7 text-[15px]">Request a scoping call</a>
-            <p className={`mt-4 text-[15px] ${muted}`}>or <WhatsAppLink text="Hi Nebulyx, I'm in Chandigarh and I'd like a website." className={`py-2 underline underline-offset-4 ${accent}`}>WhatsApp us</WhatsAppLink> or email <a href={`mailto:${CONTACT.email}`} className={`focus-ring inline-block py-2 underline underline-offset-4 ${accent}`}>{CONTACT.email}</a></p>
+            <p className={`mt-4 text-[15px] ${muted}`}>or <WhatsAppLink text="Hi Nebulyx! I'm based in Chandigarh and I'd like a website for my business. When can we talk?" className={`py-2 underline underline-offset-4 ${accent}`}>WhatsApp us</WhatsAppLink> or email <a href={`mailto:${CONTACT.email}`} className={`focus-ring inline-block py-2 underline underline-offset-4 ${accent}`}>{CONTACT.email}</a></p>
           </div>
         </div>
       </section>
