@@ -1,5 +1,7 @@
 # Instagram comment-to-DM automation (free, self-hosted)
 
+> **Superseded (2026-12-19).** This moved to a separate SaaS project, nebulyx-autodm (private repo SKrock-1/nebulyx-autodm, plan in its `docs/PLAN.md`). The website's `/api/instagram` webhook was removed in 1.11.1. Kept for history.
+
 Date: 2026-12-19 · Account: @nebulyx_ai · Reference product: LinkPlease (linkplease.co)
 
 ## Goal
