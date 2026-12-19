@@ -4,6 +4,15 @@
 
 
 
+## [1.11.0] — 2026-12-19
+
+### Added
+- Instagram webhook endpoint (/api/instagram/) that verifies Meta's signature and emails each comment and message event
+- Data deletion instructions in the privacy policy
+
+### Changed
+- Privacy policy covers mobile numbers, Instagram and WhatsApp messages, and Vercel Web Analytics
+
 ## [1.10.0] — 2026-12-15
 
 ### Added
