@@ -4,6 +4,11 @@
 
 
 
+## [1.11.1] — 2026-12-19
+
+### Removed
+- Instagram webhook endpoint (/api/instagram/); it moved to the separate nebulyx-autodm project
+
 ## [1.11.0] — 2026-12-19
 
 ### Added
