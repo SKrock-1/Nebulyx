@@ -9,4 +9,5 @@ export const CONTACT = {
   founderSite: 'https://skrock.tech/',
   coFounder: 'Hari Haran',
   location: 'Chandigarh, India',
+  resources: 'https://resources.nebulyx.live/',
 };

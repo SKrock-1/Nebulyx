@@ -64,6 +64,7 @@ export function Shell({ current, crumbs, title, lead, children }) {
         <span>© 2026 Nebulyx · {CONTACT.location}</span>
         <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className={footLink}>Instagram</a>
         <a href="/ai-visibility-check/" className={footLink}>Free AI check</a>
+        <a href={CONTACT.resources} className={footLink}>Free resources</a>
         <a href="/work/" className={footLink}>Work</a>
         <a href="/website-design-chandigarh/" className={footLink}>Chandigarh</a>
         <a href={JOURNAL_PATH} className={footLink}>Journal</a>

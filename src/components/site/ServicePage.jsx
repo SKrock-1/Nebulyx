@@ -251,6 +251,7 @@ export default function ServicePage({ id, tone = 'warm' }) {
         <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className={footLink}>Instagram {CONTACT.instagramHandle}</a>
         <a href={`mailto:${CONTACT.email}`} className={footLink}>{CONTACT.email}</a>
         <a href="/ai-visibility-check/" className={footLink}>Free AI check</a>
+        <a href={CONTACT.resources} className={footLink}>Free resources</a>
         <a href="/work/" className={footLink}>Work</a>
         <a href="/website-design-chandigarh/" className={footLink}>Chandigarh</a>
         <a href="/journal/" className={footLink}>Journal</a>

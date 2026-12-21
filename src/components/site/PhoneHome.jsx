@@ -316,6 +316,7 @@ export default function PhoneHome({ onBook }) {
       <footer className={`px-5 pt-6 pb-10 border-t ${line} text-[13px] ${muted}`}>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6">
           <a href="/ai-visibility-check/" className={footLink}>Free AI check</a>
+          <a href={CONTACT.resources} className={footLink}>Free resources</a>
           <a href="/work/" className={footLink}>Work</a>
           <a href="/website-design-chandigarh/" className={footLink}>Chandigarh</a>
           <a href="/journal/" className={footLink}>Journal</a>
