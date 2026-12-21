@@ -4,6 +4,12 @@
 
 
 
+
+## [1.12.0] — 2026-12-22
+
+### Added
+- Free resources link to resources.nebulyx.live in every site footer
+
 ## [1.11.0] — 2026-12-19
 
 ### Added
