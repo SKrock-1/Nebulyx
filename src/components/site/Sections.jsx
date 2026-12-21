@@ -493,6 +493,7 @@ export function Contact({ onBook }) {
           <span>© {new Date().getFullYear()} Nebulyx · {CONTACT.location}</span>
           <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="focus-ring hover:text-white transition-colors">Instagram</a>
           <a href="/ai-visibility-check/" className="focus-ring hover:text-white transition-colors">Free AI check</a>
+          <a href={CONTACT.resources} className="focus-ring hover:text-white transition-colors">Free resources</a>
           <a href="/work/" className="focus-ring hover:text-white transition-colors">Work</a>
           <a href="/website-design-chandigarh/" className="focus-ring hover:text-white transition-colors">Chandigarh</a>
           <a href="/journal/" className="focus-ring hover:text-white transition-colors">Journal</a>
