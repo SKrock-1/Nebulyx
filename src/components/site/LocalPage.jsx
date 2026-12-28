@@ -48,6 +48,13 @@ export default function LocalPage() {
         </>
       )}
     >
+      <section className="px-5 sm:px-8 pt-16 sm:pt-24">
+        <div className="mx-auto max-w-[1100px]">
+          <h2 className={`max-w-3xl ${h2}`} data-io>What do I get from a website design studio in Chandigarh?</h2>
+          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed" data-io>Nebulyx designs and builds your site for a fixed price agreed in writing. You approve the scope and timeline first, and you own everything.</p>
+        </div>
+      </section>
+
       <section className="px-5 sm:px-8 py-16 sm:py-24">
         <div className="mx-auto max-w-[1100px]">
           <p className={kicker} data-io>What we build</p>
