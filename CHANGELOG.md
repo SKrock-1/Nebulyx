@@ -5,6 +5,11 @@
 
 
 
+## [1.13.0] — 2026-12-28
+
+### Added
+- Direct answers on the startup checklist and online store articles and the YouTube automation project, based on real search queries
+
 ## [1.12.0] — 2026-12-28
 
 ### Added
