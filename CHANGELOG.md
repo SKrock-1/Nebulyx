@@ -4,6 +4,12 @@
 
 
 
+
+## [1.12.0] — 2026-12-28
+
+### Added
+- Direct answer on the Chandigarh page: what you get from a website design studio
+
 ## [1.11.0] — 2026-12-19
 
 ### Added
