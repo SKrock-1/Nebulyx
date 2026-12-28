@@ -175,6 +175,12 @@ export const ARTICLES = [
     intro: 'A launch website has one job: help the right visitor understand what you do and take the next step, whether that is signing up, buying or booking a call. Everything on day one should serve that job. Most of what founders worry about can wait.',
     sections: [
       {
+        h: 'What should a startup website checklist include?',
+        p: [
+          'A homepage that says what you do, a page for each product or service, an easy way to contact you, and privacy and terms pages. Then check phone speed, basic search setup, and that you own the domain and code.',
+        ],
+      },
+      {
         h: 'The pages you need',
         list: [
           'A homepage that says what you do, who it is for and what to do next, in the first screen.',
@@ -227,8 +233,14 @@ export const ARTICLES = [
     date: '2026-11-19',
     service: 'dropshipping-models',
     kicker: 'Online stores',
-    intro: 'Dropshipping removes the need to buy stock up front: a supplier ships each order directly to your customer. It does not remove the work of running a store. The founders who do well treat it as a real business with real customers, not a shortcut.',
+    intro: 'Dropshipping removes the need to buy stock up front. It does not remove the work of running a store. The founders who do well treat it as a real business with real customers, not a shortcut.',
     sections: [
+      {
+        h: 'Can you start an online store without holding stock?',
+        p: [
+          'Yes, with dropshipping: a supplier ships each order straight to your customer. You still choose the products, set prices, run ads and look after customers.',
+        ],
+      },
       {
         h: 'Pick a product you can explain',
         p: [

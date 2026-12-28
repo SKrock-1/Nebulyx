@@ -142,6 +142,10 @@ export const PROJECTS = [
     services: ['AI workflow design', 'Pipeline engineering', 'Operator dashboard'],
     builtWith: ['Python', 'Claude API', 'FLUX image model', 'Azure Speech', 'FFmpeg', 'YouTube Data API'],
     image: { src: '/work/ytauto.webp', thumb: '/work/ytauto-thumb.webp', width: 1200, height: 750, alt: 'Illustration: the pipeline from research to upload, with a storyboard of scenes, a Hindi voice track and a video approved by a person.' },
+    answer: {
+      q: 'What is a YouTube automation studio?',
+      a: 'It\'s a system that takes a video from topic research to script, illustrations, voice-over and final render. In the one we built for a client, a person approves every video before upload.',
+    },
     brief: 'Publishing long, illustrated videos every day by hand takes a team. This pipeline finds what is working in the niche, writes and illustrates each episode, narrates and renders it, checks its quality, and uploads only after a person approves.',
     delivered: [
       'One pipeline from topic research to scripting, storyboard, illustration, voice, render, quality check and upload',

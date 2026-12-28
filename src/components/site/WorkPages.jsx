@@ -115,6 +115,12 @@ export function WorkCase({ slug }) {
           </div>
 
           <div>
+            {p.answer && (
+              <div className="mb-14" data-io>
+                <h2 className={h2}>{p.answer.q}</h2>
+                <p className="mt-5 text-[17px] leading-relaxed">{p.answer.a}</p>
+              </div>
+            )}
             <h2 className={h2} data-io>The brief</h2>
             <p className="mt-5 text-[17px] leading-relaxed" data-io style={delay(1)}>{p.brief}</p>
             <h2 className={`mt-14 ${h2}`} data-io>What we delivered</h2>
