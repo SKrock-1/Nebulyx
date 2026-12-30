@@ -5,6 +5,11 @@
 
 
 
+## [1.14.0] — 2026-12-30
+
+### Added
+- LinkedIn profile and company page links in the structured data on the home, about and journal pages
+
 ## [1.13.0] — 2026-12-28
 
 ### Added
